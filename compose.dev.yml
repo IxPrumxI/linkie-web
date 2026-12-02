@@ -1,0 +1,30 @@
+services:
+  backend:
+    networks:
+      - default
+    build:
+      context: ./backend
+    ports:
+      - "127.0.0.1:6969:6969"
+
+  frontend:
+    image: node:20-alpine
+    networks:
+      - default
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 6980"
+    environment:
+      VITE_BACKEND_SERVER: ${VITE_BACKEND_SERVER:-http://localhost:6969}
+    ports:
+      - "127.0.0.1:6980:6980"
+    depends_on:
+      - backend
+
+volumes:
+  frontend_node_modules:
+
+networks:
+  default:
