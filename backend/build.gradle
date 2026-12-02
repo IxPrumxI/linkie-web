@@ -16,6 +16,7 @@ repositories {
             includeGroupByRegex "com(.\\w+)+"
         }
     }
+    maven { url "https://maven.prum.me/repository/maven-releases/" }
     maven { url "https://maven.shedaniel.me/" }
     maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
     maven { url "https://maven.quiltmc.org/repository/release" }
@@ -28,7 +29,7 @@ configurations {
 }
 
 dependencies {
-    implementation("me.shedaniel:linkie-core:1.0.121")
+    implementation("me.shedaniel:linkie-core:1.1.2")
     implementation("io.ktor:ktor-server-cors:2.2.3")
     implementation("io.ktor:ktor-server-content-negotiation:2.2.3")
     implementation("io.ktor:ktor-server-compression:2.2.3")
